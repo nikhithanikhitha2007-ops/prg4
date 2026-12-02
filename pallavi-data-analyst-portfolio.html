@@ -1,0 +1,571 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pallavi | Data Analyst Portfolio</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #ffffff;
+  }
+
+  a { color: #3b82d4; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── HEADER ── */
+  header {
+    background: #f7f8fa;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  .avatar {
+    width: 96px; height: 96px;
+    border-radius: 50%;
+    background: #3b82d4;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 96px;
+    margin: 0 auto 20px;
+    letter-spacing: 1px;
+  }
+  header h1 { font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+  header .role {
+    font-size: 15px;
+    color: #57606a;
+    font-weight: 500;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  header .tagline {
+    font-size: 14px;
+    color: #57606a;
+    max-width: 480px;
+    margin: 0 auto 20px;
+  }
+  .contact-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: #57606a;
+  }
+  .contact-bar span { display: flex; align-items: center; gap: 5px; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+    padding: 0 16px;
+    z-index: 10;
+  }
+  nav a {
+    display: block;
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #57606a;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  nav a:hover { color: #3b82d4; border-color: #3b82d4; text-decoration: none; }
+
+  /* ── LAYOUT ── */
+  .wrapper { max-width: 760px; margin: 0 auto; padding: 48px 24px; }
+  section { margin-bottom: 56px; }
+  section:last-child { margin-bottom: 0; }
+  h2 {
+    font-size: 18px; font-weight: 700;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e5e7eb;
+    margin-bottom: 24px;
+    color: #1f2328;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .about-card {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 18px 20px;
+  }
+  .about-card .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #57606a;
+    margin-bottom: 4px;
+  }
+  .about-card .value { font-weight: 600; font-size: 14px; }
+
+  /* ── SKILLS ── */
+  .skill-group { margin-bottom: 20px; }
+  .skill-group h3 { font-size: 13px; font-weight: 600; color: #57606a; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: #f0f4ff;
+    border: 1px solid #c7d7f5;
+    color: #2a5cb8;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .tag.purple {
+    background: #f3f0ff;
+    border-color: #d0c5f5;
+    color: #5b3fc8;
+  }
+  .tag.green {
+    background: #f0fff4;
+    border-color: #b8ead0;
+    color: #1a7a44;
+  }
+  .tag.gray {
+    background: #f7f8fa;
+    border-color: #e5e7eb;
+    color: #57606a;
+  }
+
+  /* ── EXPERIENCE ── */
+  .timeline { display: flex; flex-direction: column; gap: 24px; }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+  }
+  .timeline-date {
+    font-size: 12px;
+    color: #57606a;
+    padding-top: 2px;
+    text-align: right;
+    line-height: 1.4;
+  }
+  .timeline-body { border-left: 2px solid #e5e7eb; padding-left: 20px; position: relative; }
+  .timeline-body::before {
+    content: '';
+    position: absolute;
+    left: -5px; top: 7px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #3b82d4;
+    border: 2px solid #fff;
+    outline: 1px solid #3b82d4;
+  }
+  .timeline-body h3 { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .timeline-body .company { font-size: 13px; color: #3b82d4; margin-bottom: 6px; }
+  .timeline-body p { font-size: 13px; color: #57606a; }
+  .timeline-body ul { margin: 6px 0 0 16px; }
+  .timeline-body ul li { font-size: 13px; color: #57606a; margin-bottom: 3px; }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .project-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 20px;
+    background: #fff;
+  }
+  .project-card:hover { border-color: #3b82d4; }
+  .project-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .project-card p { font-size: 13px; color: #57606a; margin-bottom: 12px; }
+  .project-card .tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-card .tech span {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    color: #57606a;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-list { display: flex; flex-direction: column; gap: 16px; }
+  .edu-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px 20px;
+  }
+  .edu-icon {
+    width: 40px; height: 40px;
+    background: #3b82d4;
+    border-radius: 8px;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .edu-info h3 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .edu-info .uni { font-size: 13px; color: #3b82d4; }
+  .edu-info .year { font-size: 12px; color: #57606a; margin-top: 2px; }
+
+  /* ── CERTIFICATIONS ── */
+  .cert-list { display: flex; flex-direction: column; gap: 12px; }
+  .cert-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .cert-item .cert-name { font-size: 13px; font-weight: 600; }
+  .cert-item .cert-issuer { font-size: 12px; color: #57606a; margin-top: 1px; }
+  .cert-item .cert-year {
+    font-size: 12px;
+    color: #fff;
+    background: #3b82d4;
+    border-radius: 20px;
+    padding: 2px 10px;
+    white-space: nowrap;
+  }
+
+  /* ── CONTACT ── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+  }
+  .contact-item .icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: #3b82d4;
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .contact-item .c-label { font-size: 11px; color: #57606a; text-transform: uppercase; letter-spacing: 0.5px; }
+  .contact-item .c-value { font-size: 13px; font-weight: 600; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: #57606a;
+    border-top: 1px solid #e5e7eb;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 600px) {
+    .about-grid, .projects-grid, .contact-grid { grid-template-columns: 1fr; }
+    .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+    .timeline-date { text-align: left; }
+    nav a { padding: 10px 10px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+
+<header>
+  <div class="avatar">P</div>
+  <h1>Pallavi Sharma</h1>
+  <div class="role">Data Analyst</div>
+  <p class="tagline">Transforming raw data into actionable insights through analysis, visualisation, and storytelling.</p>
+  <div class="contact-bar">
+    <span>📍 Bengaluru, India</span>
+    <span>✉️ pallavi.sharma@email.com</span>
+    <span>🔗 linkedin.com/in/pallavi-sharma</span>
+    <span>💼 github.com/pallavi-data</span>
+  </div>
+</header>
+
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#education">Education</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="wrapper">
+
+  
+  <section id="about">
+    <h2>About Me</h2>
+    <p style="margin-bottom:20px;color:#57606a;font-size:14px">
+      I'm a results-driven Data Analyst with 4+ years of experience working in e-commerce and fintech domains. I specialise in transforming complex datasets into clear narratives that drive business decisions. Proficient in Python, SQL, and BI tools, I thrive at the intersection of data engineering and strategic insight.
+    </p>
+    <div class="about-grid">
+      <div class="about-card"><div class="label">Experience</div><div class="value">4+ Years</div></div>
+      <div class="about-card"><div class="label">Domain</div><div class="value">E-Commerce &amp; Fintech</div></div>
+      <div class="about-card"><div class="label">Location</div><div class="value">Bengaluru, India</div></div>
+      <div class="about-card"><div class="label">Availability</div><div class="value">Open to Opportunities</div></div>
+    </div>
+  </section>
+
+  
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skill-group">
+      <h3>Languages &amp; Querying</h3>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">R</span>
+        <span class="tag">DAX</span>
+        <span class="tag">M Query</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Data &amp; Analytics Libraries</h3>
+      <div class="tags">
+        <span class="tag purple">Pandas</span>
+        <span class="tag purple">NumPy</span>
+        <span class="tag purple">Matplotlib</span>
+        <span class="tag purple">Seaborn</span>
+        <span class="tag purple">Scikit-learn</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>BI &amp; Visualisation</h3>
+      <div class="tags">
+        <span class="tag green">Power BI</span>
+        <span class="tag green">Tableau</span>
+        <span class="tag green">Looker Studio</span>
+        <span class="tag green">Excel</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Databases &amp; Cloud</h3>
+      <div class="tags">
+        <span class="tag gray">PostgreSQL</span>
+        <span class="tag gray">MySQL</span>
+        <span class="tag gray">BigQuery</span>
+        <span class="tag gray">AWS S3</span>
+        <span class="tag gray">Snowflake</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Tools &amp; Workflow</h3>
+      <div class="tags">
+        <span class="tag gray">Jupyter Notebook</span>
+        <span class="tag gray">Git &amp; GitHub</span>
+        <span class="tag gray">Jira</span>
+        <span class="tag gray">Confluence</span>
+        <span class="tag gray">dbt</span>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="experience">
+    <h2>Work Experience</h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-date">Jun 2023 — Present</div>
+        <div class="timeline-body">
+          <h3>Senior Data Analyst</h3>
+          <div class="company">Flipkart Internet Pvt. Ltd., Bengaluru</div>
+          <ul>
+            <li>Built and maintained 20+ Power BI dashboards tracking GMV, conversion rates, and seller KPIs.</li>
+            <li>Reduced reporting turnaround by 40% by automating ETL pipelines using Python and Airflow.</li>
+            <li>Collaborated with product and business teams to define success metrics for A/B experiments.</li>
+            <li>Designed cohort analysis models improving customer retention insight accuracy by 25%.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Aug 2021 — May 2023</div>
+        <div class="timeline-body">
+          <h3>Data Analyst</h3>
+          <div class="company">Razorpay Software Pvt. Ltd., Bengaluru</div>
+          <ul>
+            <li>Wrote complex SQL queries on BigQuery to analyse transaction patterns across 1M+ records daily.</li>
+            <li>Created Tableau dashboards for fraud detection monitoring used by the risk team.</li>
+            <li>Identified revenue leakage of ₹2.3 Cr through reconciliation analysis.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-date">Jan 2021 — Jul 2021</div>
+        <div class="timeline-body">
+          <h3>Data Analyst Intern</h3>
+          <div class="company">Mu Sigma Inc., Bengaluru</div>
+          <ul>
+            <li>Performed EDA on retail sales datasets using Python (Pandas, Matplotlib).</li>
+            <li>Prepared weekly summary reports and presented findings to stakeholders.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <h3>Customer Churn Prediction</h3>
+        <p>Built a classification model to predict telecom customer churn with 87% accuracy. Delivered insights via an interactive Tableau dashboard.</p>
+        <div class="tech">
+          <span>Python</span><span>Scikit-learn</span><span>Tableau</span><span>Logistic Regression</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>E-Commerce Sales Dashboard</h3>
+        <p>Designed an end-to-end Power BI dashboard visualising product performance, regional sales trends, and YoY growth across 15 categories.</p>
+        <div class="tech">
+          <span>Power BI</span><span>DAX</span><span>SQL</span><span>Excel</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>RFM Customer Segmentation</h3>
+        <p>Applied RFM (Recency, Frequency, Monetary) analysis on 500K+ customer records to segment users for targeted marketing campaigns.</p>
+        <div class="tech">
+          <span>Python</span><span>Pandas</span><span>K-Means</span><span>Seaborn</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <h3>Financial Fraud Detection</h3>
+        <p>Developed an anomaly detection pipeline on transaction data using Isolation Forest, reducing false positive alerts by 32%.</p>
+        <div class="tech">
+          <span>Python</span><span>Scikit-learn</span><span>BigQuery</span><span>Looker Studio</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu-list">
+      <div class="edu-item">
+        <div class="edu-icon">🎓</div>
+        <div class="edu-info">
+          <h3>B.Tech in Computer Science Engineering</h3>
+          <div class="uni">Visvesvaraya Technological University (VTU), Belagavi</div>
+          <div class="year">2017 – 2021  |  CGPA: 8.6 / 10</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-icon">📊</div>
+        <div class="edu-info">
+          <h3>Post Graduate Program in Data Analytics</h3>
+          <div class="uni">Great Learning, Online</div>
+          <div class="year">2020 – 2021  |  Distinction</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="certifications">
+    <h2>Certifications</h2>
+    <div class="cert-list">
+      <div class="cert-item">
+        <div>
+          <div class="cert-name">Google Data Analytics Professional Certificate</div>
+          <div class="cert-issuer">Google / Coursera</div>
+        </div>
+        <span class="cert-year">2023</span>
+      </div>
+      <div class="cert-item">
+        <div>
+          <div class="cert-name">Microsoft Power BI Data Analyst (PL-300)</div>
+          <div class="cert-issuer">Microsoft</div>
+        </div>
+        <span class="cert-year">2023</span>
+      </div>
+      <div class="cert-item">
+        <div>
+          <div class="cert-name">Tableau Desktop Specialist</div>
+          <div class="cert-issuer">Tableau / Salesforce</div>
+        </div>
+        <span class="cert-year">2022</span>
+      </div>
+      <div class="cert-item">
+        <div>
+          <div class="cert-name">AWS Cloud Practitioner Essentials</div>
+          <div class="cert-issuer">Amazon Web Services</div>
+        </div>
+        <span class="cert-year">2022</span>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <div class="icon">✉</div>
+        <div>
+          <div class="c-label">Email</div>
+          <div class="c-value">pallavi.sharma@email.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="icon">📞</div>
+        <div>
+          <div class="c-label">Phone</div>
+          <div class="c-value">+91 98765 43210</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="icon">🔗</div>
+        <div>
+          <div class="c-label">LinkedIn</div>
+          <div class="c-value">linkedin.com/in/pallavi-sharma</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="icon">💻</div>
+        <div>
+          <div class="c-label">GitHub</div>
+          <div class="c-value">github.com/pallavi-data</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Made with IBM Bob
+</footer>
+
+</body>
+</html>
